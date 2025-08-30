@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Flipkart Clone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark">
+
+    <header>
+        <div class="logo">Flipkart</div>
+        <a href="cart.html" class="nav-link">Cart</a>
+        <button onclick="openLoginModal()">Login</button>
+
+        <input type="text" placeholder="Search for products, brands and more">
+        <button class="search-btn">Search</button>
+        <button onclick="toggleDarkMode()">🌙</button>
+    </header>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+        <label for="priceFilter">Sort by Price:</label>
+        <select id="priceFilter" onchange="filterProducts()">
+            <option value="default">Default</option>
+            <option value="low">Low to High</option>
+            <option value="high">High to Low</option>
+        </select>
+    </div>
+    <main class="products">
+        <!-- PRODUCT 1 -->
+        <div class="product-card">
+            <img src="https://m.media-amazon.com/images/I/71MlcO29QOL._SX679_.jpg" alt="Headphones" onclick="openProductModal(this.src, 'Boat Rockerz 450 Headphones', '₹1,499')">
+            <h3>boAt Rockerz Headphones</h3>
+            <p>₹1,499</p>
+            <button onclick="addToCart('boAt Headphones')">Add to Cart</button>
+        </div>
+
+        <!-- PRODUCT 2 -->
+        <div class="product-card">
+            <img src="https://m.media-amazon.com/images/I/61Q0R5cdxWL._SL1500_.jpg" alt="Noise Smart Watch" onclick="openProductModal(this.src, 'Noise Smart Watch', '₹1,999')">
+            <h3>Noise Smart Watch</h3>
+            <div class="rating">★★★★☆ (4.1)</div>
+            <p>₹1,999</p>
+            <button onclick="addToCart('Noise Smart Watch')">Add to Cart</button>
+        </div>
+
+        <!-- PRODUCT 3 -->
+        <div class="product-card">
+            <img src="https://tse2.mm.bing.net/th/id/OIP.Moy3qXCjWRzzlNzmB42WGAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"
+                alt="Redmi Note 13" onclick="openProductModal(this.src, 'Redmi Note 13 5G', '₹12,499')">
+            <h3>Redmi Note 13 5G</h3>
+            <div class="rating">★★★★☆ (4.3)</div>
+            <p>₹12,499</p>
+            <button onclick="addToCart('Redmi Note 13')">Add to Cart</button>
+        </div>
+
+        <!-- PRODUCT 4 -->
+        <div class="product-card">
+            <img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_750,h_750/global/310669/02/fnd/IND/fmt/png/RAPIDSANDS-Men's-Running-Shoes"
+                alt="Puma Shoes" onclick="openProductModal(this.src, 'Puma Running Shoes', '₹2,999')">
+            <h3>Puma Running Shoes</h3>
+            <div class="rating">★★★★☆ (4.4)</div>
+            <p>₹2,999</p>
+            <button onclick="addToCart('Puma Running Shoes')">Add to Cart</button>
+        </div>
+        <!-- PRODUCT 5 -->
+        <div class="product-card">
+            <img src="https://tse2.mm.bing.net/th/id/OIP.7SWfqZv3Xo61zQhnoy4s3gHaFO?rs=1&pid=ImgDetMain&o=7&rm=3"
+                alt="Lenovo Laptop" onclick="openProductModal(this.src, 'Lenovo Ideapad Slim' ,'₹34,999')">
+            <h3>Lenovo IdeaPad Slim 3</h3>
+            <div class="rating">★★★☆☆ (3.9)</div>
+            <p>₹34,999</p>
+            <button onclick="addToCart('Lenovo Laptop')">Add to Cart</button>
+        </div>
+
+        <!-- PRODUCT 6 -->
+        <div class="product-card">
+            <img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_750,h_750/global/687093/02/mod01/fnd/IND/fmt/png/Men's-Slim-Fit-Polo-T-shirt"
+                alt="Men's T-shirt" onclick="openProductModal(this.src, 'Mens White T-shirt' ,'₹399')">
+            <h3>Men's White T-shirt</h3>
+            <div class="rating">★★★★☆ (4.0)</div>
+            <p>₹399</p>
+            <button onclick="addToCart('White T-shirt')">Add to Cart</button>
+        </div>
+        <!-- Product Detail Modal -->
+        <div class="modal" id="productModal">
+            <div class="modal-content">
+                <span class="close" onclick="closeProductModal()">&times;</span>
+                <img id="modalImage" src="" alt="Product Image">
+                <h3 id="modalTitle"></h3>
+                <p id="modalPrice"></p>
+                <button onclick="modalAddToCart()">Add to Cart</button>
+            </div>
+        </div>
+
+
+    </main>
+
+    </main>
+
+    <script src="script.js"></script>
+    <!-- Login/Register Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <h2>Login</h2>
+            <input type="text" placeholder="Email" />
+            <input type="password" placeholder="Password" />
+            <button>Login</button>
+            <p>No account? <a href="#">Register</a></p>
+        </div>
+    </div>
+    <script src="login.js"></script>
+
+</body>
+
+</html>
